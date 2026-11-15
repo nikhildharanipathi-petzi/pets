@@ -24,14 +24,23 @@ export function EarlyAccess() {
       return;
     }
 
+    if (data.company) return setStatus("done"); // honeypot: bots fill hidden fields
+
     setStatus("sending");
     try {
+      // text/plain keeps this a "simple" request, so the Apps Script backend needs no CORS preflight
       const res = await fetch(site.formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _subject: "Petzi early access" }),
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          email: String(data.email).trim(),
+          city: String(data.city ?? "").trim(),
+          page: window.location.href,
+        }),
+        signal: AbortSignal.timeout(15000),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error ?? String(res.status));
       setStatus("done");
       form.reset();
     } catch {
@@ -69,6 +78,14 @@ export function EarlyAccess() {
               onSubmit={onSubmit}
               className="mx-auto mt-10 flex max-w-xl flex-col gap-2 rounded-[1.75rem] bg-on-block/[0.08] p-2 ring-1 ring-on-block/15 sm:flex-row sm:rounded-full"
             >
+              <input
+                name="company"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden
+                className="hidden"
+              />
               <label className="sr-only" htmlFor="ea-email">
                 Email
               </label>
