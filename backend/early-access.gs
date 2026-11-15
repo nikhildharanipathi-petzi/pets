@@ -18,7 +18,8 @@ function doPost(e) {
     // strip leading = + - @ so Sheets never treats the input as a formula
     const city = String(data.city || "").trim().replace(/^[=+\-@\s]+/, "").slice(0, 80);
     const page = String(data.page || "").slice(0, 300);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ ok: false, error: "invalid_email" });
+    // must start with a letter/digit, so it can never be read as a formula
+    if (!/^[a-z0-9][^\s@"'()]*@[^\s@"'()]+\.[^\s@"'()]+$/.test(email)) return reply({ ok: false, error: "invalid_email" });
 
     lock.waitLock(10000); // serialise writes so concurrent sign-ups never collide
     const ss = SpreadsheetApp.getActiveSpreadsheet();
