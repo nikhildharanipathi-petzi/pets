@@ -3,9 +3,10 @@ export const site = {
   tagline: "Keeping Tails Happy.",
   description:
     "Petzi is a pet care platform for busy pet parents. Request a walk and a verified Petzi walker picks up your pet, takes them out and brings them safely home.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://petzi.info",
+  // `||` not `??`: CI and Render pass unset variables as empty strings
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://petzi.info",
   email: "hello@petzi.info",
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
 };
 
 const themes = ["ivory", "cocoa", "terracotta"] as const;
