@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Petzi brand tokens. Official palette:
+    Deep Chocolate Brown #5C2B0B — primary, typography
+    Warm Terracotta      #B45C2E — accent, paw + decorative
+    Warm Ivory           #FDF8F2 — primary background
+  Each theme below maps these onto the same semantic tokens.
+  Pick a theme with NEXT_PUBLIC_THEME = ivory | cocoa | terracotta.
+*/
+
+/* 1 — Ivory Editorial: light, serif headlines, quiet luxury */
+:root,
+[data-theme="ivory"] {
+  --cream: #fdf8f2;
+  --sand: #f6ede2;
+  --card: #fffdfa;
+  --ink: #5c2b0b;
+  --muted: #8a6a55;
+  --line: #ecdfcf;
+  --brand: #5c2b0b;
+  --on-brand: #fdf8f2;
+  --brand-soft: #f3e6d9;
+  --accent: #b45c2e;
+  --on-accent: #fdf8f2;
+  --accent-soft: #f8e6d8;
+  --highlight: #b45c2e;
+  --block: #5c2b0b;
+  --on-block: #fdf8f2;
+  --block-accent: #eaa37b;
+  --shadow: rgba(92, 43, 11, 0.28);
+  --body-font: var(--font-inter);
+  --heading-font: var(--font-instrument);
+  --display-weight: 400;
+}
+
+/* 2 — Cocoa Night: dark chocolate, clean geometric sans */
+[data-theme="cocoa"] {
+  --cream: #1a0d05;
+  --sand: #221208;
+  --card: #2a170b;
+  --ink: #fdf8f2;
+  --muted: #c4ab98;
+  --line: #3a2314;
+  --brand: #e2956a;
+  --on-brand: #1a0d05;
+  --brand-soft: #3a1f10;
+  --accent: #b45c2e;
+  --on-accent: #fdf8f2;
+  --accent-soft: #3a1d0e;
+  --highlight: #e2956a;
+  --block: #5c2b0b;
+  --on-block: #fdf8f2;
+  --block-accent: #eeab83;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --body-font: var(--font-manrope);
+  --heading-font: var(--font-manrope);
+  --display-weight: 500;
+}
+
+/* 3 — Terracotta Warm: ivory + peach, terracotta-forward, soft serif */
+[data-theme="terracotta"] {
+  --cream: #fdf8f2;
+  --sand: #f9eadd;
+  --card: #fffcf8;
+  --ink: #5c2b0b;
+  --muted: #8a6a55;
+  --line: #f0dccb;
+  --brand: #b45c2e;
+  --on-brand: #fdf8f2;
+  --brand-soft: #f7e3d4;
+  --accent: #b45c2e;
+  --on-accent: #fdf8f2;
+  --accent-soft: #f9e2d1;
+  --highlight: #b45c2e;
+  --block: #b45c2e;
+  --on-block: #fdf8f2;
+  --block-accent: #ffe4d0;
+  --shadow: rgba(180, 92, 46, 0.3);
+  --body-font: var(--font-dm-sans);
+  --heading-font: var(--font-fraunces);
+  --display-weight: 400;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-block: var(--block);
+  --color-on-block: var(--on-block);
+  --color-block-accent: var(--block-accent);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--body-font);
+  --font-display: var(--heading-font);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Lenis drives wheel scrolling; native smooth-scroll would fight it */
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* unlayered so it wins over weight utilities — each display face has one ideal weight */
+.font-display {
+  font-weight: var(--display-weight);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* subtle paper grain for warmth */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scroll reveal — toggled by <Reveal> */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
