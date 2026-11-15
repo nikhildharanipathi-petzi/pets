@@ -5,6 +5,9 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./out
     pullRequestPreviewsEnabled: false
+    domains:
+      - petzi.info
+      - www.petzi.info
     headers:
       - path: /_next/static/*
         name: Cache-Control
@@ -22,6 +25,7 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: NEXT_PUBLIC_SITE_URL
-        sync: false
+        value: https://petzi.info
+      # Google Apps Script /exec URL; leave blank until the sheet is set up
       - key: NEXT_PUBLIC_FORM_ENDPOINT
         sync: false
