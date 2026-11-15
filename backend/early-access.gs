@@ -15,7 +15,8 @@ function doPost(e) {
   try {
     const data = JSON.parse((e.postData && e.postData.contents) || "{}");
     const email = String(data.email || "").trim().toLowerCase().slice(0, 254);
-    const city = String(data.city || "").trim().slice(0, 80);
+    // strip leading = + - @ so Sheets never treats the input as a formula
+    const city = String(data.city || "").trim().replace(/^[=+\-@\s]+/, "").slice(0, 80);
     const page = String(data.page || "").slice(0, 300);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ ok: false, error: "invalid_email" });
 
@@ -31,8 +32,7 @@ function doPost(e) {
     const known = last > 1 ? sheet.getRange(2, 2, last - 1, 1).getValues().flat() : [];
     if (known.indexOf(email) !== -1) return reply({ ok: true, duplicate: true });
 
-    // leading apostrophe stops Sheets treating "=..." input as a formula
-    sheet.appendRow([new Date(), email, city ? "'" + city : "", page]);
+    sheet.appendRow([new Date(), email, city, page.replace(/^[=+\-@\s]+/, "")]);
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL, "New Petzi early-access sign-up", email + (city ? " — " + city : ""));
     }
