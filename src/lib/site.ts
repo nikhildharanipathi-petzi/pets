@@ -3,8 +3,8 @@ export const site = {
   tagline: "Keeping Tails Happy.",
   description:
     "Petzi is a pet care platform for busy pet parents. Request a walk and a verified Petzi walker picks up your pet, takes them out and brings them safely home.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://petzee.com",
-  email: "hello@petzee.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://petzi.info",
+  email: "hello@petzi.info",
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
 };
 
