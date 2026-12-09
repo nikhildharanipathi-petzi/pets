@@ -4,10 +4,41 @@ import { Story } from "@/components/story/story";
 import { Problem, Safety, Services, Audience, About } from "@/components/sections";
 import { EarlyAccess } from "@/components/early-access";
 import { Footer } from "@/components/footer";
+import { site } from "@/lib/site";
+
+// Structured data: tells Google the brand name, logo and site for search results
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      logo: `${site.url}/logo.png`,
+      email: site.email,
+      description: site.description,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      alternateName: ["Petzi pet walking", "petzi.info"],
+      url: `${site.url}/`,
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <SmoothScroll />
       <Navbar />
       <main className="flex-1">

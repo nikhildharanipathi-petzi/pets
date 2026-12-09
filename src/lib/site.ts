@@ -6,7 +6,11 @@ export const site = {
   // `||` not `??`: CI and Render pass unset variables as empty strings
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://petzi.info",
   email: "hello@petzi.info",
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
+  // Google Apps Script web app (backend/early-access.gs) that writes sign-ups to the
+  // "Website Responses" sheet. Public by design: it ships in the browser bundle anyway.
+  formEndpoint:
+    process.env.NEXT_PUBLIC_FORM_ENDPOINT ||
+    "https://script.google.com/macros/s/AKfycbyJPVjYnC8w4nD1bY6vyFyYyBTwvBbZ7sfXroyh15fxaZLAdBjzHCHo_xfxv_qP_Pa_vw/exec",
 };
 
 const themes = ["ivory", "cocoa", "terracotta"] as const;

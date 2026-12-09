@@ -26,6 +26,6 @@ services:
         value: "22"
       - key: NEXT_PUBLIC_SITE_URL
         value: https://petzi.info
-      # Google Apps Script /exec URL; leave blank until the sheet is set up
+      # Optional override of the Apps Script /exec URL; the default lives in src/lib/site.ts
       - key: NEXT_PUBLIC_FORM_ENDPOINT
         sync: false

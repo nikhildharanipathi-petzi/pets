@@ -2,9 +2,17 @@
  * Petzi early-access backend — Google Apps Script bound to a Google Sheet.
  * Each sign-up becomes one row in the "Signups" tab; duplicates are ignored.
  *
- * Setup (once): open the Sheet → Extensions → Apps Script → paste this file →
- * Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone →
- * copy the /exec URL into NEXT_PUBLIC_FORM_ENDPOINT.
+ * Setup (once), signed in as the Sheet's owner:
+ *   1. Open the "Website Responses" Sheet → Extensions → Apps Script → paste this file → Save.
+ *   2. Deploy → New deployment → type: Web app → Execute as: Me, Who has access: Anyone → Deploy,
+ *      and approve the permission prompt.
+ *   3. Copy the Web app URL (ends in /exec).
+ *   4. Put that URL in formEndpoint in src/lib/site.ts (or override it with NEXT_PUBLIC_FORM_ENDPOINT
+ *      on Render) and redeploy: the URL is baked in at build time.
+ * If the deploy dialog says "Something went wrong", retry in an Incognito window signed in to
+ * the Sheet owner's account only; Apps Script breaks with several Google accounts signed in.
+ * After editing this script later, use Deploy → Manage deployments → Edit → New version,
+ * so the /exec URL stays the same.
  */
 
 const SHEET_NAME = "Signups";
