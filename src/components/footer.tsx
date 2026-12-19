@@ -22,6 +22,16 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <a href="/privacy/" className="hover:text-ink">
+                Privacy
+              </a>
+            </li>
+            <li>
+              <a href="/terms/" className="hover:text-ink">
+                Terms
+              </a>
+            </li>
+            <li>
               <a href={`mailto:${site.email}`} className="hover:text-ink">
                 {site.email}
               </a>
